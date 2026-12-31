@@ -1,0 +1,92 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const discourses = (await getCollection('discourses')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+---
+
+<BaseLayout title="Spiritual Discourse (PDF & Audio) — One Blessed World">
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-8">
+    <div class="space-y-2 max-w-2xl">
+      <span class="hm-pill inline-block px-3 py-1 rounded-full text-xs font-medium">PDF &amp; Audio Library</span>
+      <h1 class="text-3xl font-semibold">Spiritual Discourse</h1>
+      <p class="text-sm sm:text-base text-[var(--hm-muted)]">
+        Listen to guided spiritual talks in Audio format or read and download sacred discourses in PDF format. Upload new PDFs and audio files anytime via <a href="/admin/" class="underline font-medium text-[var(--hm-accent)]">/admin</a>.
+      </p>
+    </div>
+
+    <!-- Format Filter Tabs -->
+    <div class="flex flex-wrap gap-2">
+      <button onclick="filterDiscourse('all')" data-filter="all" class="filter-btn hm-btn-primary px-4 py-1.5 rounded-full text-xs font-medium transition">All Discourses</button>
+      <button onclick="filterDiscourse('Audio')" data-filter="Audio" class="filter-btn hm-pill px-4 py-1.5 rounded-full text-xs font-medium transition">Audio Discourses</button>
+      <button onclick="filterDiscourse('PDF')" data-filter="PDF" class="filter-btn hm-pill px-4 py-1.5 rounded-full text-xs font-medium transition">PDF Discourses</button>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="discourse-grid">
+      {discourses.map((item) => (
+        <article data-format={item.data.format} class="discourse-card hm-card rounded-2xl p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="hm-pill px-2.5 py-0.5 rounded-full text-xs font-medium">{item.data.format} · {item.data.speaker}</span>
+              <span class="text-xs text-[var(--hm-muted)]">{item.data.duration}</span>
+            </div>
+            <h2 class="text-lg font-semibold">{item.data.title}</h2>
+            <p class="text-xs sm:text-sm text-[var(--hm-muted)] leading-relaxed">{item.body}</p>
+          </div>
+
+          <div class="pt-3 border-t border-[var(--hm-border)] space-y-3">
+            {item.data.audioUrl && (
+              <audio controls class="w-full h-9">
+                <source src={item.data.audioUrl} type="audio/mpeg" />
+              </audio>
+            )}
+            <div class="flex flex-wrap gap-2">
+              {item.data.pdfUrl && (
+                <a
+                  href={item.data.pdfUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="hm-btn-primary px-4 py-2 rounded-lg text-xs font-medium transition"
+                >
+                  Open / Download PDF
+                </a>
+              )}
+              {item.data.audioUrl && (
+                <a
+                  href={item.data.audioUrl}
+                  download
+                  class="hm-pill px-4 py-2 rounded-lg text-xs font-medium transition"
+                >
+                  Download Audio
+                </a>
+              )}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <script is:inline>
+    function filterDiscourse(format) {
+      document.querySelectorAll('.discourse-card').forEach(function (card) {
+        if (format === 'all' || card.dataset.format === format) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+      document.querySelectorAll('.filter-btn').forEach(function (btn) {
+        if (btn.dataset.filter === format) {
+          btn.classList.add('hm-btn-primary');
+          btn.classList.remove('hm-pill');
+        } else {
+          btn.classList.remove('hm-btn-primary');
+          btn.classList.add('hm-pill');
+        }
+      });
+    }
+  </script>
+</BaseLayout>

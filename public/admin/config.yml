@@ -9,22 +9,23 @@ media_folder: "public/images"
 public_folder: "/images"
 
 collections:
-  - name: "journal"
-    label: "Wisdom Journal (Blog Posts)"
-    folder: "src/content/journal"
+  - name: "discourses"
+    label: "Spiritual Discourse (PDF & Audio)"
+    folder: "src/content/discourses"
     create: true
     slug: "{{slug}}"
     fields:
-      - { label: "Title", name: "title", widget: "string" }
-      - { label: "Category", name: "category", widget: "select", options: ["Ayurveda", "Holistic Energy", "Yoga & Philosophy", "Meditation", "Spirituality"] }
+      - { label: "Discourse Title", name: "title", widget: "string" }
+      - { label: "Format", name: "format", widget: "select", options: ["Audio", "PDF"] }
+      - { label: "Speaker / Master", name: "speaker", widget: "string", default: "Gunjan Thakur" }
+      - { label: "Duration or Pages", name: "duration", widget: "string", default: "25 mins" }
       - { label: "Publish Date", name: "pubDate", widget: "datetime" }
-      - { label: "Read Time", name: "readTime", widget: "string", default: "5 min read" }
-      - { label: "Cover Image", name: "image", widget: "image", default: "/images/spiritual-tea.jpg" }
-      - { label: "Short Excerpt", name: "excerpt", widget: "text" }
-      - { label: "Article Body", name: "body", widget: "markdown" }
+      - { label: "Audio File / URL (MP3)", name: "audioUrl", widget: "file", required: false }
+      - { label: "PDF File / URL", name: "pdfUrl", widget: "file", required: false }
+      - { label: "Summary", name: "body", widget: "markdown" }
 
   - name: "services"
-    label: "Holistic Services"
+    label: "Services"
     folder: "src/content/services"
     create: true
     slug: "{{slug}}"
@@ -38,7 +39,7 @@ collections:
       - { label: "Description", name: "body", widget: "markdown" }
 
   - name: "courses"
-    label: "Education & Trainings"
+    label: "Education (Occult Science & Ayurved)"
     folder: "src/content/courses"
     create: true
     slug: "{{slug}}"
@@ -53,15 +54,29 @@ collections:
       - { label: "Curriculum Details", name: "body", widget: "markdown" }
 
   - name: "products"
-    label: "Ayurveda & Spiritual Shop"
+    label: "Shop Products"
     folder: "src/content/products"
     create: true
     slug: "{{slug}}"
     fields:
       - { label: "Product Name", name: "title", widget: "string" }
-      - { label: "Category", name: "category", widget: "select", options: ["Ayurveda", "Herbal Tea", "Spiritual", "Digital"] }
+      - { label: "Category", name: "category", widget: "select", options: ["Ayurvedic Formulation", "Single Herb", "Natural Incense Sticks", "Natural Flower and Herbs Essences", "Holy and Spiritual Books"] }
       - { label: "Price", name: "price", widget: "string" }
       - { label: "Product Image", name: "image", widget: "image", default: "/images/ayurveda-oil.jpg" }
       - { label: "Razorpay / Stripe Payment Link", name: "checkoutUrl", widget: "string", default: "#" }
       - { label: "Display Order", name: "order", widget: "number", default: 1 }
       - { label: "Description", name: "body", widget: "markdown" }
+
+  - name: "journal"
+    label: "Wisdom Journal (Blog Posts)"
+    folder: "src/content/journal"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Category", name: "category", widget: "select", options: ["Ayurveda", "Holistic Energy", "Yoga & Philosophy", "Meditation", "Spirituality"] }
+      - { label: "Publish Date", name: "pubDate", widget: "datetime" }
+      - { label: "Read Time", name: "readTime", widget: "string", default: "5 min read" }
+      - { label: "Cover Image", name: "image", widget: "image", default: "/images/spiritual-tea.jpg" }
+      - { label: "Short Excerpt", name: "excerpt", widget: "text" }
+      - { label: "Article Body", name: "body", widget: "markdown" }

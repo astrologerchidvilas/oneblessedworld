@@ -3,21 +3,44 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const products = (await getCollection('products')).sort((a, b) => a.data.order - b.data.order);
+const categories = [
+  'All',
+  'Ayurvedic Formulation',
+  'Single Herb',
+  'Natural Incense Sticks',
+  'Natural Flower and Herbs Essences',
+  'Holy and Spiritual Books',
+];
 ---
 
-<BaseLayout title="Ayurveda & Spiritual Shop — One Blessed World">
+<BaseLayout title="Shop — One Blessed World">
   <section class="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-8">
     <div class="space-y-2 max-w-2xl">
       <span class="hm-pill inline-block px-3 py-1 rounded-full text-xs font-medium">Conscious Storefront</span>
-      <h1 class="text-3xl font-semibold">Ayurveda, Spiritual &amp; Digital Products</h1>
+      <h1 class="text-3xl font-semibold">Ayurveda, Essences, Incense &amp; Spiritual Books</h1>
       <p class="text-sm sm:text-base text-[var(--hm-muted)]">
-        Start with zero monthly fees using Razorpay or Stripe payment links in each product's <code>checkoutUrl</code>.
+        Pure Ayurvedic formulations, single herbs, natural incense sticks, flower &amp; herb essences, and holy spiritual books.
       </p>
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+    <!-- Category Filter Tabs -->
+    <div class="flex flex-wrap gap-2">
+      {categories.map((cat, idx) => (
+        <button
+          onclick={`filterShop('${cat}')`}
+          data-cat={cat}
+          class={`shop-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium transition ${
+            idx === 0 ? 'hm-btn-primary' : 'hm-pill'
+          }`}
+        >
+          {cat}
+        </button>
+      ))}
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
       {products.map((product) => (
-        <div class="hm-card rounded-2xl p-4 flex flex-col justify-between space-y-4">
+        <div data-category={product.data.category} class="shop-card hm-card rounded-2xl p-4 flex flex-col justify-between space-y-4">
           <div class="space-y-3">
             <div class="overflow-hidden rounded-xl h-44">
               <img src={product.data.image} alt={product.data.title} class="w-full h-full object-cover" />
@@ -39,4 +62,25 @@ const products = (await getCollection('products')).sort((a, b) => a.data.order -
       ))}
     </div>
   </section>
+
+  <script is:inline>
+    function filterShop(cat) {
+      document.querySelectorAll('.shop-card').forEach(function (card) {
+        if (cat === 'All' || card.dataset.category === cat) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+      document.querySelectorAll('.shop-filter-btn').forEach(function (btn) {
+        if (btn.dataset.cat === cat) {
+          btn.classList.add('hm-btn-primary');
+          btn.classList.remove('hm-pill');
+        } else {
+          btn.classList.remove('hm-btn-primary');
+          btn.classList.add('hm-pill');
+        }
+      });
+    }
+  </script>
 </BaseLayout>

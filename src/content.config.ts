@@ -13,6 +13,19 @@ const journal = defineCollection({
   }),
 });
 
+const discourses = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/discourses' }),
+  schema: z.object({
+    title: z.string(),
+    format: z.enum(['Audio', 'PDF']),
+    speaker: z.string().default('Gunjan Thakur'),
+    duration: z.string().default('25 mins'),
+    pubDate: z.coerce.date(),
+    audioUrl: z.string().optional(),
+    pdfUrl: z.string().optional(),
+  }),
+});
+
 const services = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/services' }),
   schema: z.object({
@@ -50,4 +63,4 @@ const products = defineCollection({
   }),
 });
 
-export const collections = { journal, services, courses, products };
+export const collections = { journal, discourses, services, courses, products };

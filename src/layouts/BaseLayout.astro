@@ -8,13 +8,15 @@ interface Props {
 
 const {
   title = "One Blessed World — Yoga, Ayurveda & Holistic Energy",
-  description = "A sanctuary for authentic Yoga, Ayurveda, holistic energy healing, structured education, conscious products, and timeless spiritual wisdom.",
+  description = "One Blessed World Foundation / Trust — Spiritual Ashram, Yoga Centers, Ayurveda Research, Spiritual Discourse, Education, and Conscious Shop.",
 } = Astro.props;
 
 const currentPath = Astro.url.pathname;
 const navItems = [
   { href: "/", label: "Home" },
-  { href: "/services", label: "Services" },
+  { href: "/about", label: "About OBW" },
+  { href: "/discourse", label: "Spiritual Discourse" },
+  { href: "/services", label: "Service" },
   { href: "/education", label: "Education" },
   { href: "/shop", label: "Shop" },
   { href: "/journal", label: "Journal" },
@@ -32,8 +34,8 @@ const navItems = [
   </head>
   <body class="min-h-screen flex flex-col antialiased">
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-[var(--hm-border)]">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
-        <a href="/" class="flex items-center gap-2.5 text-left">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <a href="/" class="flex items-center gap-2.5 text-left shrink-0">
           <svg class="w-8 h-8 shrink-0 text-[var(--hm-accent)]" viewBox="0 0 36 36" fill="none" aria-hidden="true">
             <circle cx="18" cy="18" r="16" stroke="currentColor" stroke-width="1.5" opacity="0.35" />
             <path d="M18 7C14 13 13 18 18 27C23 18 22 13 18 7Z" stroke="currentColor" stroke-width="1.6" />
@@ -42,11 +44,11 @@ const navItems = [
           </svg>
           <div>
             <div class="text-base font-semibold tracking-tight leading-tight">One Blessed World</div>
-            <div class="text-xs text-[var(--hm-muted)]">Yoga · Ayurveda · Holistic Energy</div>
+            <div class="text-xs text-[var(--hm-muted)]">OBW Foundation · Yoga · Ayurveda</div>
           </div>
         </a>
 
-        <nav class="flex items-center gap-1 sm:gap-2 overflow-x-auto whitespace-nowrap py-1">
+        <nav class="flex items-center gap-1 overflow-x-auto whitespace-nowrap py-1">
           {navItems.map((item) => {
             const active =
               item.href === "/"
@@ -55,7 +57,7 @@ const navItems = [
             return (
               <a
                 href={item.href}
-                class={`px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition ${
+                class={`px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition ${
                   active
                     ? "bg-[var(--hm-soft)] text-[var(--hm-accent)]"
                     : "text-[var(--hm-text)] hover:bg-[var(--hm-soft)]/60"
@@ -67,7 +69,7 @@ const navItems = [
           })}
         </nav>
 
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-2 shrink-0">
           <a
             href="/services#book"
             class="hm-btn-primary px-4 py-2 rounded-full text-xs font-medium transition"
@@ -83,26 +85,27 @@ const navItems = [
     </main>
 
     <footer class="mt-16 border-t border-[var(--hm-border)] bg-[var(--hm-soft)]">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 sm:grid-cols-3 gap-8 text-xs sm:text-sm">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 sm:grid-cols-3 gap-8 text-xs sm:text-sm">
         <div class="space-y-2">
-          <div class="font-semibold text-base">oneblessedworld.com</div>
+          <div class="font-semibold text-base">One Blessed World Foundation</div>
           <p class="text-[var(--hm-muted)] leading-relaxed">
-            A calm sanctuary for authentic Yoga, Ayurveda, holistic energy healing, structured training, and mindful living.
+            Registered with the Government of Uttarakhand, India. Dedicated to spiritual awakening, Yoga, Ayurvedic research, and global wellbeing.
           </p>
         </div>
         <div class="space-y-2">
           <div class="font-semibold">Explore</div>
           <ul class="space-y-1.5 text-[var(--hm-muted)]">
-            <li><a href="/services" class="hover:underline">1:1 Healing Services</a></li>
-            <li><a href="/education" class="hover:underline">Courses &amp; Training</a></li>
-            <li><a href="/shop" class="hover:underline">Ayurveda &amp; Spiritual Shop</a></li>
-            <li><a href="/journal" class="hover:underline">Wisdom Journal</a></li>
+            <li><a href="/about" class="hover:underline">About OBW &amp; Trustees</a></li>
+            <li><a href="/discourse" class="hover:underline">Spiritual Discourse (PDF &amp; Audio)</a></li>
+            <li><a href="/services" class="hover:underline">Services (Yoga, OTO, Healing, Psychology)</a></li>
+            <li><a href="/education" class="hover:underline">Education (Occult Science &amp; Ayurved)</a></li>
+            <li><a href="/shop" class="hover:underline">Shop &amp; Books</a></li>
           </ul>
         </div>
         <div class="space-y-2">
           <div class="font-semibold">Manage Content</div>
           <p class="text-[var(--hm-muted)] leading-relaxed">
-            Write posts, upload photos, and manage offerings from your built-in editor at <a href="/admin/" class="underline font-medium text-[var(--hm-accent)]">/admin</a>.
+            Upload PDFs, audio discourses, products, and journal posts anytime at <a href="/admin/" class="underline font-medium text-[var(--hm-accent)]">/admin</a>.
           </p>
         </div>
       </div>
