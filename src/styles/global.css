@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+:root {
+  --hm-bg: #F4F9F9;
+  --hm-surface: #FFFFFF;
+  --hm-soft: #E1F0EF;
+  --hm-text: #133836;
+  --hm-muted: #486B69;
+  --hm-accent: #0D9488;
+  --hm-accent-hover: #0F766E;
+  --hm-border: #CFE3E1;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--hm-bg);
+  color: var(--hm-text);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.hm-card {
+  background-color: var(--hm-surface);
+  border: 1px solid var(--hm-border);
+}
+
+.hm-pill {
+  background-color: var(--hm-soft);
+  color: var(--hm-text);
+}
+
+.hm-btn-primary {
+  background-color: var(--hm-accent);
+  color: #FFFFFF;
+}
+
+.hm-btn-primary:hover {
+  background-color: var(--hm-accent-hover);
+}

@@ -1,0 +1,65 @@
+backend:
+  name: github
+  repo: astrologerchidvilas/oneblessedworld
+  branch: main
+
+media_folder: "public/images"
+public_folder: "/images"
+
+collections:
+  - name: "journal"
+    label: "Wisdom Journal (Blog Posts)"
+    folder: "src/content/journal"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Category", name: "category", widget: "select", options: ["Ayurveda", "Holistic Energy", "Yoga & Philosophy", "Meditation", "Spirituality"] }
+      - { label: "Publish Date", name: "pubDate", widget: "datetime" }
+      - { label: "Read Time", name: "readTime", widget: "string", default: "5 min read" }
+      - { label: "Cover Image", name: "image", widget: "image", default: "/images/spiritual-tea.jpg" }
+      - { label: "Short Excerpt", name: "excerpt", widget: "text" }
+      - { label: "Article Body", name: "body", widget: "markdown" }
+
+  - name: "services"
+    label: "Holistic Services"
+    folder: "src/content/services"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Service Title", name: "title", widget: "string" }
+      - { label: "Duration & Format", name: "duration", widget: "string" }
+      - { label: "Price (optional)", name: "price", widget: "string", required: false }
+      - { label: "Image", name: "image", widget: "image", default: "/images/holistic-healing.jpg" }
+      - { label: "Cal.com / Booking URL", name: "bookingUrl", widget: "string", default: "https://cal.com" }
+      - { label: "Display Order", name: "order", widget: "number", default: 1 }
+      - { label: "Description", name: "body", widget: "markdown" }
+
+  - name: "courses"
+    label: "Education & Trainings"
+    folder: "src/content/courses"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Course Title", name: "title", widget: "string" }
+      - { label: "Level & Duration", name: "level", widget: "string" }
+      - { label: "Modules Summary", name: "modules", widget: "string" }
+      - { label: "Price", name: "price", widget: "string" }
+      - { label: "Cover Image", name: "image", widget: "image", default: "/images/hero-yoga.jpg" }
+      - { label: "Enrollment / Payment Link", name: "enrollUrl", widget: "string", default: "#" }
+      - { label: "Display Order", name: "order", widget: "number", default: 1 }
+      - { label: "Curriculum Details", name: "body", widget: "markdown" }
+
+  - name: "products"
+    label: "Ayurveda & Spiritual Shop"
+    folder: "src/content/products"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Product Name", name: "title", widget: "string" }
+      - { label: "Category", name: "category", widget: "select", options: ["Ayurveda", "Herbal Tea", "Spiritual", "Digital"] }
+      - { label: "Price", name: "price", widget: "string" }
+      - { label: "Product Image", name: "image", widget: "image", default: "/images/ayurveda-oil.jpg" }
+      - { label: "Razorpay / Stripe Payment Link", name: "checkoutUrl", widget: "string", default: "#" }
+      - { label: "Display Order", name: "order", widget: "number", default: 1 }
+      - { label: "Description", name: "body", widget: "markdown" }

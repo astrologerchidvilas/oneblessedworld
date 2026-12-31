@@ -1,0 +1,111 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "One Blessed World — Yoga, Ayurveda & Holistic Energy",
+  description = "A sanctuary for authentic Yoga, Ayurveda, holistic energy healing, structured education, conscious products, and timeless spiritual wisdom.",
+} = Astro.props;
+
+const currentPath = Astro.url.pathname;
+const navItems = [
+  { href: "/", label: "Home" },
+  { href: "/services", label: "Services" },
+  { href: "/education", label: "Education" },
+  { href: "/shop", label: "Shop" },
+  { href: "/journal", label: "Journal" },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body class="min-h-screen flex flex-col antialiased">
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-[var(--hm-border)]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
+        <a href="/" class="flex items-center gap-2.5 text-left">
+          <svg class="w-8 h-8 shrink-0 text-[var(--hm-accent)]" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <circle cx="18" cy="18" r="16" stroke="currentColor" stroke-width="1.5" opacity="0.35" />
+            <path d="M18 7C14 13 13 18 18 27C23 18 22 13 18 7Z" stroke="currentColor" stroke-width="1.6" />
+            <path d="M18 27C11 24 8 19 9 13C13 15 16 19 18 27Z" stroke="currentColor" stroke-width="1.4" opacity="0.75" />
+            <path d="M18 27C25 24 28 19 27 13C23 15 20 19 18 27Z" stroke="currentColor" stroke-width="1.4" opacity="0.75" />
+          </svg>
+          <div>
+            <div class="text-base font-semibold tracking-tight leading-tight">One Blessed World</div>
+            <div class="text-xs text-[var(--hm-muted)]">Yoga · Ayurveda · Holistic Energy</div>
+          </div>
+        </a>
+
+        <nav class="flex items-center gap-1 sm:gap-2 overflow-x-auto whitespace-nowrap py-1">
+          {navItems.map((item) => {
+            const active =
+              item.href === "/"
+                ? currentPath === "/"
+                : currentPath.startsWith(item.href);
+            return (
+              <a
+                href={item.href}
+                class={`px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition ${
+                  active
+                    ? "bg-[var(--hm-soft)] text-[var(--hm-accent)]"
+                    : "text-[var(--hm-text)] hover:bg-[var(--hm-soft)]/60"
+                }`}
+              >
+                {item.label}
+              </a>
+            );
+          })}
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <a
+            href="/services#book"
+            class="hm-btn-primary px-4 py-2 rounded-full text-xs font-medium transition"
+          >
+            Book Session
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <footer class="mt-16 border-t border-[var(--hm-border)] bg-[var(--hm-soft)]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 sm:grid-cols-3 gap-8 text-xs sm:text-sm">
+        <div class="space-y-2">
+          <div class="font-semibold text-base">oneblessedworld.com</div>
+          <p class="text-[var(--hm-muted)] leading-relaxed">
+            A calm sanctuary for authentic Yoga, Ayurveda, holistic energy healing, structured training, and mindful living.
+          </p>
+        </div>
+        <div class="space-y-2">
+          <div class="font-semibold">Explore</div>
+          <ul class="space-y-1.5 text-[var(--hm-muted)]">
+            <li><a href="/services" class="hover:underline">1:1 Healing Services</a></li>
+            <li><a href="/education" class="hover:underline">Courses &amp; Training</a></li>
+            <li><a href="/shop" class="hover:underline">Ayurveda &amp; Spiritual Shop</a></li>
+            <li><a href="/journal" class="hover:underline">Wisdom Journal</a></li>
+          </ul>
+        </div>
+        <div class="space-y-2">
+          <div class="font-semibold">Manage Content</div>
+          <p class="text-[var(--hm-muted)] leading-relaxed">
+            Write posts, upload photos, and manage offerings from your built-in editor at <a href="/admin/" class="underline font-medium text-[var(--hm-accent)]">/admin</a>.
+          </p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

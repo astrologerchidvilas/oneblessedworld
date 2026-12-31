@@ -1,0 +1,43 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const courses = (await getCollection('courses')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout title="Education & Trainings — One Blessed World">
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-8">
+    <div class="space-y-2 max-w-2xl">
+      <span class="hm-pill inline-block px-3 py-1 rounded-full text-xs font-medium">Education &amp; Training</span>
+      <h1 class="text-3xl font-semibold">Courses &amp; Certifications</h1>
+      <p class="text-sm sm:text-base text-[var(--hm-muted)]">
+        Structured trainings in Ayurveda, holistic energy work, pranayama, and daily sadhana.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+      {courses.map((course) => (
+        <div class="hm-card rounded-2xl p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="overflow-hidden rounded-xl h-48">
+              <img src={course.data.image} alt={course.data.title} class="w-full h-full object-cover" />
+            </div>
+            <span class="hm-pill inline-block px-2.5 py-0.5 rounded-full text-xs font-medium">{course.data.level}</span>
+            <h2 class="text-lg font-semibold">{course.data.title}</h2>
+            <p class="text-xs font-medium text-[var(--hm-accent)]">{course.data.modules}</p>
+            <p class="text-xs sm:text-sm text-[var(--hm-muted)] leading-relaxed">{course.body}</p>
+          </div>
+          <div class="pt-3 border-t border-[var(--hm-border)] space-y-3">
+            <div class="text-base font-semibold">{course.data.price}</div>
+            <a
+              href={course.data.enrollUrl}
+              class="hm-btn-primary block text-center py-2.5 rounded-lg text-xs font-medium transition"
+            >
+              Enroll Now
+            </a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,51 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout title="Holistic Services — One Blessed World">
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-8">
+    <div class="space-y-2 max-w-2xl">
+      <span class="hm-pill inline-block px-3 py-1 rounded-full text-xs font-medium">1:1 &amp; Group Offerings</span>
+      <h1 class="text-3xl font-semibold">Holistic Services</h1>
+      <p class="text-sm sm:text-base text-[var(--hm-muted)]">
+        Personalized sessions in Ayurveda, holistic energy healing, therapeutic yoga, and spiritual mentorship.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {services.map((service) => (
+        <div class="hm-card rounded-2xl p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="overflow-hidden rounded-xl h-48">
+              <img src={service.data.image} alt={service.data.title} class="w-full h-full object-cover" />
+            </div>
+            <div class="text-xs font-medium text-[var(--hm-muted)]">{service.data.duration}</div>
+            <h2 class="text-lg font-semibold">{service.data.title}</h2>
+            <p class="text-xs sm:text-sm text-[var(--hm-muted)] leading-relaxed">{service.body}</p>
+          </div>
+          <div class="pt-3 border-t border-[var(--hm-border)] flex items-center justify-between gap-3">
+            {service.data.price && <span class="text-sm font-semibold">{service.data.price}</span>}
+            <a
+              href={service.data.bookingUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hm-btn-primary px-4 py-2 rounded-lg text-xs font-medium transition"
+            >
+              Schedule Session
+            </a>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div id="book" class="hm-card rounded-2xl p-6 sm:p-8 space-y-2">
+      <h2 class="text-lg font-semibold">Ready to Connect Your Booking Calendar?</h2>
+      <p class="text-xs sm:text-sm text-[var(--hm-muted)]">
+        Replace the default <code>bookingUrl</code> in your <a href="/admin/" class="underline font-medium text-[var(--hm-accent)]">/admin</a> Services editor with your free <strong>Cal.com</strong> or <strong>Calendly</strong> link.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
