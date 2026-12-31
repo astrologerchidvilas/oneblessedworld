@@ -7,9 +7,18 @@ interface Props {
 }
 
 const {
-  title = "One Blessed World — Yoga, Ayurveda & Holistic Energy",
-  description = "One Blessed World Foundation / Trust — Spiritual Ashram, Yoga Centers, Ayurveda Research, Spiritual Discourse, Education, and Conscious Shop.",
+  title = "One Blessed World (OBW) — Yoga, Ayurveda & Holistic Energy",
+  description = "One Blessed World (OBW) Foundation / Trust — Spiritual Ashram, Yoga Centers, Ayurveda Research, Spiritual Discourse, Education, and Conscious Shop.",
 } = Astro.props;
+
+const orgSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "One Blessed World",
+  alternateName: ["OBW", "One Blessed World Foundation", "The Blissful World"],
+  url: "https://oneblessedworld.com",
+  sameAs: ["https://oneblessedworld.com/about/"],
+};
 
 const currentPath = Astro.url.pathname;
 const navItems = [
@@ -31,6 +40,7 @@ const navItems = [
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
   </head>
   <body class="min-h-screen flex flex-col antialiased">
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-[var(--hm-border)]">
