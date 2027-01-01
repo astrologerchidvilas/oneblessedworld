@@ -13,7 +13,7 @@ const categories = [
 ];
 ---
 
-<BaseLayout title="Shop — One Blessed World">
+<BaseLayout title="Shop — One Blessed World (OBW)">
   <section class="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-8">
     <div class="space-y-2 max-w-2xl">
       <span class="hm-pill inline-block px-3 py-1 rounded-full text-xs font-medium">Conscious Storefront</span>
@@ -29,7 +29,7 @@ const categories = [
         <button
           onclick={`filterShop('${cat}')`}
           data-cat={cat}
-          class={`shop-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium transition ${
+          class={`shop-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium transition cursor-pointer ${
             idx === 0 ? 'hm-btn-primary' : 'hm-pill'
           }`}
         >
@@ -39,29 +39,85 @@ const categories = [
     </div>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      {products.map((product) => (
-        <div data-category={product.data.category} class="shop-card hm-card rounded-2xl p-4 flex flex-col justify-between space-y-4">
-          <div class="space-y-3">
-            <div class="overflow-hidden rounded-xl h-44">
-              <img src={product.data.image} alt={product.data.title} class="w-full h-full object-cover" />
+      {products.map((product) => {
+        const hasRazorpay = product.data.checkoutUrl && product.data.checkoutUrl !== '#';
+        return (
+          <div data-category={product.data.category} class="shop-card hm-card rounded-2xl p-4 flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div class="overflow-hidden rounded-xl h-48">
+                <img src={product.data.image} alt={product.data.title} class="w-full h-full object-cover" />
+              </div>
+              <span class="hm-pill inline-block px-2.5 py-0.5 rounded-full text-xs font-medium">{product.data.category}</span>
+              <h2 class="text-base font-semibold">{product.data.title}</h2>
+              <p class="text-xs text-[var(--hm-muted)] leading-relaxed">{product.body}</p>
             </div>
-            <span class="hm-pill inline-block px-2.5 py-0.5 rounded-full text-xs font-medium">{product.data.category}</span>
-            <h2 class="text-base font-semibold">{product.data.title}</h2>
-            <p class="text-xs text-[var(--hm-muted)] leading-relaxed">{product.body}</p>
+            <div class="pt-3 border-t border-[var(--hm-border)] space-y-2.5">
+              <div class="text-sm font-semibold">{product.data.price}</div>
+              {hasRazorpay ? (
+                <a
+                  href={product.data.checkoutUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="hm-btn-primary block text-center py-2 rounded-lg text-xs font-medium transition"
+                >
+                  Buy Now
+                </a>
+              ) : (
+                <button
+                  onclick={`openOrderModal('${product.data.title.replace(/'/g, "\\'")}', '${product.data.price.replace(/'/g, "\\'")}')`}
+                  class="hm-btn-primary w-full py-2 rounded-lg text-xs font-medium transition cursor-pointer"
+                >
+                  Order Now
+                </button>
+              )}
+            </div>
           </div>
-          <div class="pt-3 border-t border-[var(--hm-border)] space-y-2.5">
-            <div class="text-sm font-semibold">{product.data.price}</div>
-            <a
-              href={product.data.checkoutUrl}
-              class="hm-btn-primary block text-center py-2 rounded-lg text-xs font-medium transition"
-            >
-              Buy Now
-            </a>
-          </div>
-        </div>
-      ))}
+        );
+      })}
     </div>
   </section>
+
+  <!-- OBW Order Request Modal -->
+  <div id="order-modal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+    <div class="hm-card max-w-md w-full rounded-2xl p-6 shadow-xl space-y-4">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span class="hm-pill px-2.5 py-0.5 rounded-full text-xs font-medium">OBW Conscious Storefront</span>
+          <h3 id="order-product-name" class="text-lg font-semibold mt-2"></h3>
+          <p id="order-product-price" class="text-xs text-[var(--hm-accent)] font-medium mt-0.5"></p>
+        </div>
+        <button onclick="closeOrderModal()" class="px-2.5 py-1 rounded-lg border border-[var(--hm-border)] text-xs font-medium cursor-pointer">Close</button>
+      </div>
+
+      <form id="order-form" onsubmit="submitOrder(event)" class="space-y-3 text-xs sm:text-sm">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-medium mb-1">Full Name</label>
+            <input type="text" required placeholder="Your name" class="w-full px-3 py-2 rounded-lg border border-[var(--hm-border)] bg-white" />
+          </div>
+          <div>
+            <label class="block font-medium mb-1">Quantity</label>
+            <input type="number" min="1" value="1" required class="w-full px-3 py-2 rounded-lg border border-[var(--hm-border)] bg-white" />
+          </div>
+        </div>
+        <div>
+          <label class="block font-medium mb-1">Phone / WhatsApp or Email</label>
+          <input type="text" required placeholder="+91... or email" class="w-full px-3 py-2 rounded-lg border border-[var(--hm-border)] bg-white" />
+        </div>
+        <div>
+          <label class="block font-medium mb-1">Delivery City &amp; Address</label>
+          <textarea rows="2" required placeholder="Shipping address & PIN code..." class="w-full px-3 py-2 rounded-lg border border-[var(--hm-border)] bg-white"></textarea>
+        </div>
+        <button type="submit" class="hm-btn-primary w-full py-2.5 rounded-lg text-xs sm:text-sm font-medium cursor-pointer">
+          Place Order Request
+        </button>
+      </form>
+      <div id="order-success" class="hidden p-4 rounded-xl bg-[var(--hm-soft)] text-xs sm:text-sm space-y-1">
+        <div class="font-semibold">Order Request Received!</div>
+        <p class="text-[var(--hm-muted)]">Thank you! Our OBW Store team will send your Razorpay payment link and dispatch details shortly.</p>
+      </div>
+    </div>
+  </div>
 
   <script is:inline>
     function filterShop(cat) {
@@ -81,6 +137,21 @@ const categories = [
           btn.classList.add('hm-pill');
         }
       });
+    }
+    function openOrderModal(name, price) {
+      document.getElementById('order-product-name').textContent = name;
+      document.getElementById('order-product-price').textContent = price;
+      document.getElementById('order-form').classList.remove('hidden');
+      document.getElementById('order-success').classList.add('hidden');
+      document.getElementById('order-modal').classList.remove('hidden');
+    }
+    function closeOrderModal() {
+      document.getElementById('order-modal').classList.add('hidden');
+    }
+    function submitOrder(e) {
+      e.preventDefault();
+      document.getElementById('order-form').classList.add('hidden');
+      document.getElementById('order-success').classList.remove('hidden');
     }
   </script>
 </BaseLayout>

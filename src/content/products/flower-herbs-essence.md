@@ -2,7 +2,7 @@
 title: "Wild Rose & Vetiver Natural Flower & Herb Essence"
 category: "Natural Flower and Herbs Essences"
 price: "₹950 / $15"
-image: "/images/ayurveda-oil.jpg"
+image: "/images/incense-essences.jpg"
 checkoutUrl: "#"
 order: 4
 ---

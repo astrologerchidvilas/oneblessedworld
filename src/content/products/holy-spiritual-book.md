@@ -2,7 +2,7 @@
 title: "Vedic Wisdom & Yogic Sadhana (Holy & Spiritual Book)"
 category: "Holy and Spiritual Books"
 price: "₹550 / $9"
-image: "/images/spiritual-tea.jpg"
+image: "/images/library-sanctuary.jpg"
 checkoutUrl: "#"
 order: 5
 ---

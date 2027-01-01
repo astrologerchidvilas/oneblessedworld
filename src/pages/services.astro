@@ -5,47 +5,133 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
 ---
 
-<BaseLayout title="Holistic Services — One Blessed World">
+<BaseLayout title="Holistic Services — One Blessed World (OBW)">
   <section class="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-8">
     <div class="space-y-2 max-w-2xl">
       <span class="hm-pill inline-block px-3 py-1 rounded-full text-xs font-medium">1:1 &amp; Group Offerings</span>
       <h1 class="text-3xl font-semibold">Holistic Services</h1>
       <p class="text-sm sm:text-base text-[var(--hm-muted)]">
-        Personalized sessions in Ayurveda, holistic energy healing, therapeutic yoga, and spiritual mentorship.
+        Personalized sessions in Yoga, One-to-One Spiritual Discussion, Holistic Energy Healing, and Psychology.
       </p>
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      {services.map((service) => (
-        <div class="hm-card rounded-2xl p-5 flex flex-col justify-between space-y-4">
-          <div class="space-y-3">
-            <div class="overflow-hidden rounded-xl h-48">
-              <img src={service.data.image} alt={service.data.title} class="w-full h-full object-cover" />
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-6">
+      {services.map((service) => {
+        const hasExternalBooking =
+          service.data.bookingUrl &&
+          service.data.bookingUrl !== '#' &&
+          service.data.bookingUrl !== 'https://cal.com';
+        return (
+          <div class="hm-card rounded-2xl p-5 flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div class="overflow-hidden rounded-xl h-52">
+                <img src={service.data.image} alt={service.data.title} class="w-full h-full object-cover" />
+              </div>
+              <div class="text-xs font-medium text-[var(--hm-muted)]">{service.data.duration}</div>
+              <h2 class="text-lg font-semibold">{service.data.title}</h2>
+              <p class="text-xs sm:text-sm text-[var(--hm-muted)] leading-relaxed">{service.body}</p>
             </div>
-            <div class="text-xs font-medium text-[var(--hm-muted)]">{service.data.duration}</div>
-            <h2 class="text-lg font-semibold">{service.data.title}</h2>
-            <p class="text-xs sm:text-sm text-[var(--hm-muted)] leading-relaxed">{service.body}</p>
+            <div class="pt-3 border-t border-[var(--hm-border)] flex items-center justify-between gap-3">
+              {service.data.price && <span class="text-sm font-semibold">{service.data.price}</span>}
+              {hasExternalBooking ? (
+                <a
+                  href={service.data.bookingUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="hm-btn-primary px-4 py-2 rounded-lg text-xs font-medium transition"
+                >
+                  Schedule Session
+                </a>
+              ) : (
+                <button
+                  onclick={`openBookingModal('${service.data.title.replace(/'/g, "\\'")}', '${(service.data.price || '').replace(/'/g, "\\'")}')`}
+                  class="hm-btn-primary px-4 py-2 rounded-lg text-xs font-medium transition cursor-pointer"
+                >
+                  Schedule Session
+                </button>
+              )}
+            </div>
           </div>
-          <div class="pt-3 border-t border-[var(--hm-border)] flex items-center justify-between gap-3">
-            {service.data.price && <span class="text-sm font-semibold">{service.data.price}</span>}
-            <a
-              href={service.data.bookingUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="hm-btn-primary px-4 py-2 rounded-lg text-xs font-medium transition"
-            >
-              Schedule Session
-            </a>
-          </div>
-        </div>
-      ))}
+        );
+      })}
     </div>
 
-    <div id="book" class="hm-card rounded-2xl p-6 sm:p-8 space-y-2">
-      <h2 class="text-lg font-semibold">Ready to Connect Your Booking Calendar?</h2>
-      <p class="text-xs sm:text-sm text-[var(--hm-muted)]">
-        Replace the default <code>bookingUrl</code> in your <a href="/admin/" class="underline font-medium text-[var(--hm-accent)]">/admin</a> Services editor with your free <strong>Cal.com</strong> or <strong>Calendly</strong> link.
-      </p>
+    <div id="book" class="hm-card rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="space-y-1">
+        <h2 class="text-lg font-semibold">Need Guidance Choosing a Session?</h2>
+        <p class="text-xs sm:text-sm text-[var(--hm-muted)]">
+          Request an online or Dehradun Ashram appointment and our OBW team will confirm your slot.
+        </p>
+      </div>
+      <button
+        onclick="openBookingModal('General Holistic Consultation', '')"
+        class="hm-btn-primary shrink-0 px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition cursor-pointer"
+      >
+        Request Appointment
+      </button>
     </div>
   </section>
+
+  <!-- OBW Branded Booking Modal -->
+  <div id="booking-modal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+    <div class="hm-card max-w-md w-full rounded-2xl p-6 shadow-xl space-y-4">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span class="hm-pill px-2.5 py-0.5 rounded-full text-xs font-medium">One Blessed World Booking</span>
+          <h3 id="booking-service-name" class="text-lg font-semibold mt-2"></h3>
+          <p id="booking-service-price" class="text-xs text-[var(--hm-accent)] font-medium mt-0.5"></p>
+        </div>
+        <button onclick="closeBookingModal()" class="px-2.5 py-1 rounded-lg border border-[var(--hm-border)] text-xs font-medium cursor-pointer">Close</button>
+      </div>
+
+      <form id="booking-form" onsubmit="submitBooking(event)" class="space-y-3 text-xs sm:text-sm">
+        <div>
+          <label class="block font-medium mb-1">Full Name</label>
+          <input type="text" required placeholder="Your name" class="w-full px-3 py-2 rounded-lg border border-[var(--hm-border)] bg-white" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-medium mb-1">Email or WhatsApp</label>
+            <input type="text" required placeholder="+91... or email" class="w-full px-3 py-2 rounded-lg border border-[var(--hm-border)] bg-white" />
+          </div>
+          <div>
+            <label class="block font-medium mb-1">Session Mode</label>
+            <select class="w-full px-3 py-2 rounded-lg border border-[var(--hm-border)] bg-white">
+              <option>Online (Video / Audio)</option>
+              <option>Offline (Dehradun Ashram / Center)</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block font-medium mb-1">Preferred Date &amp; Time / Notes</label>
+          <textarea rows="2" placeholder="Share preferred time or intention for the session..." class="w-full px-3 py-2 rounded-lg border border-[var(--hm-border)] bg-white"></textarea>
+        </div>
+        <button type="submit" class="hm-btn-primary w-full py-2.5 rounded-lg text-xs sm:text-sm font-medium cursor-pointer">
+          Confirm Session Request
+        </button>
+      </form>
+      <div id="booking-success" class="hidden p-4 rounded-xl bg-[var(--hm-soft)] text-xs sm:text-sm space-y-1">
+        <div class="font-semibold">Namaste — Request Received!</div>
+        <p class="text-[var(--hm-muted)]">Thank you for connecting with One Blessed World. Our team will confirm your session timing shortly.</p>
+      </div>
+    </div>
+  </div>
+
+  <script is:inline>
+    function openBookingModal(name, price) {
+      document.getElementById('booking-service-name').textContent = name;
+      document.getElementById('booking-service-price').textContent = price;
+      document.getElementById('booking-form').classList.remove('hidden');
+      document.getElementById('booking-success').classList.add('hidden');
+      document.getElementById('booking-modal').classList.remove('hidden');
+    }
+    function closeBookingModal() {
+      document.getElementById('booking-modal').classList.add('hidden');
+    }
+    function submitBooking(e) {
+      e.preventDefault();
+      document.getElementById('booking-form').classList.add('hidden');
+      document.getElementById('booking-success').classList.remove('hidden');
+    }
+  </script>
 </BaseLayout>

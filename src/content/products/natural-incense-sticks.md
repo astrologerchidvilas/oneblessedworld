@@ -2,7 +2,7 @@
 title: "Sacred Sandalwood & Loban Natural Incense Sticks"
 category: "Natural Incense Sticks"
 price: "₹350 / $6"
-image: "/images/holistic-healing.jpg"
+image: "/images/incense-essences.jpg"
 checkoutUrl: "#"
 order: 3
 ---
