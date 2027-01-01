@@ -3,7 +3,7 @@ title: "Beyond Asana: Weaving Pratyahara into Everyday Life"
 category: "Yoga & Philosophy"
 pubDate: 2026-12-28
 readTime: "6 min read"
-image: "/images/spiritual-tea.jpg"
+image: "/images/pratyahara-meditation.jpg"
 excerpt: "How conscious sensory withdrawal creates space between external noise and inner peace."
 ---
 

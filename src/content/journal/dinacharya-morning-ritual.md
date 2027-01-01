@@ -3,7 +3,7 @@ title: "Dinacharya: A 20-Minute Ayurvedic Morning Ritual for Calm Energy"
 category: "Ayurveda"
 pubDate: 2026-12-20
 readTime: "5 min read"
-image: "/images/ayurveda-oil.jpg"
+image: "/images/dinacharya-ritual.jpg"
 excerpt: "Align your circadian rhythm with warm water, tongue scraping, abhyanga self-massage, and pranayama."
 ---
 

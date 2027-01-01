@@ -3,7 +3,7 @@ title: "Grounding Your Energy Field After Busy Workdays"
 category: "Holistic Energy"
 pubDate: 2026-12-24
 readTime: "4 min read"
-image: "/images/holistic-healing.jpg"
+image: "/images/grounding-energy.jpg"
 excerpt: "Simple somatic and breath-led practices to release accumulated stress and restore inner stillness."
 ---
 
