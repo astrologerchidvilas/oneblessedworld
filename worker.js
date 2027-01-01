@@ -24,6 +24,71 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
+    if (url.pathname === '/api/lead' && request.method === 'POST') {
+      try {
+        const lead = await request.json();
+        const record = {
+          type: lead.type || 'inquiry',
+          item: lead.item || '',
+          price: lead.price || '',
+          name: lead.name || '',
+          contact: lead.contact || '',
+          mode: lead.mode || '',
+          quantity: lead.quantity || '',
+          notes: lead.notes || '',
+          createdAt: new Date().toISOString(),
+        };
+
+        console.log('OBW_LEAD:', JSON.stringify(record));
+
+        if (env.DB) {
+          await env.DB.prepare(
+            'INSERT INTO leads (type, item, price, name, contact, mode, quantity, notes, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)'
+          )
+            .bind(
+              record.type,
+              record.item,
+              record.price,
+              record.name,
+              record.contact,
+              record.mode,
+              String(record.quantity || ''),
+              record.notes,
+              record.createdAt
+            )
+            .run();
+        }
+
+        if (env.WEB3FORMS_KEY) {
+          await fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({
+              access_key: env.WEB3FORMS_KEY,
+              subject: `[OBW ${record.type}] ${record.item} — ${record.name}`,
+              from_name: 'One Blessed World Website',
+              name: record.name,
+              contact: record.contact,
+              item: record.item,
+              price: record.price,
+              mode: record.mode,
+              quantity: record.quantity,
+              notes: record.notes,
+            }),
+          });
+        }
+
+        return new Response(JSON.stringify({ ok: true }), {
+          headers: { 'Content-Type': 'application/json' },
+        });
+      } catch (err) {
+        return new Response(JSON.stringify({ ok: false, error: 'Invalid request' }), {
+          status: 400,
+          headers: { 'Content-Type': 'application/json' },
+        });
+      }
+    }
+
     if (url.pathname === '/api/auth') {
       const clientId = env.GITHUB_CLIENT_ID;
       if (!clientId) {

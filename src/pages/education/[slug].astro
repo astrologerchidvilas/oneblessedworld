@@ -70,10 +70,24 @@ const hasPaymentLink = course.data.enrollUrl && course.data.enrollUrl !== '#';
     </div>
   </section>
 
-  <script is:inline>
-    function submitEnroll(e) {
+  <script is:inline define:vars={{ courseTitle: course.data.title, coursePrice: course.data.price }}>
+    async function submitEnroll(e) {
       e.preventDefault();
-      document.getElementById('enroll-form').classList.add('hidden');
+      var form = e.target;
+      var inputs = form.querySelectorAll('input, select');
+      await fetch('/api/lead', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          type: 'Course Enrollment',
+          item: courseTitle,
+          price: coursePrice,
+          name: inputs[0].value,
+          contact: inputs[1].value,
+          mode: inputs[2].value
+        })
+      }).catch(function () {});
+      form.classList.add('hidden');
       document.getElementById('enroll-success').classList.remove('hidden');
     }
   </script>
